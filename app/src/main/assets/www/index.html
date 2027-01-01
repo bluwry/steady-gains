@@ -183,7 +183,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 body{background:linear-gradient(180deg,#f2f5ef 0,#f7f7f3 360px);letter-spacing:-.01em}
 .app{max-width:1180px;padding-top:20px}
 .topbar{padding:3px 0 15px;border-bottom:1px solid rgba(31,67,47,.08)}
-.brand-mark{box-shadow:0 5px 12px rgba(23,61,45,.18)}
+.brand-mark{box-shadow:0 5px 12px rgba(23,61,45,.18)}.brand-mark svg{width:29px;height:29px;display:block;overflow:visible}
 .nav{position:sticky;top:0;z-index:16;padding:8px 4px;margin:14px 0 22px;background:rgba(247,248,244,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(31,67,47,.08)}
 .tab{min-height:42px;padding:10px 17px;font-size:12px}
 .tab.active{background:#e5eee4;box-shadow:inset 0 0 0 1px #d3e1d2}
@@ -274,7 +274,7 @@ button:active{transform:scale(.98)}
 <body data-view="planner">
 <div class="app">
  <header class="topbar">
-  <div class="brand"><div class="brand-mark">↗</div><div><b>STEADY GAINS</b><small data-i18n="brandSub">30-day food + training planner</small></div></div>
+  <div class="brand"><div class="brand-mark" aria-label="Steady Gains logo"><svg viewBox="0 0 48 48" role="img" aria-hidden="true"><path d="M7 31h34M9 25v12M14 27v8M34 27v8M39 25v12" fill="none" stroke="#fff4dc" stroke-width="3.2" stroke-linecap="round"/><path d="M24 30V17" fill="none" stroke="#fff4dc" stroke-width="3.2" stroke-linecap="round"/><path d="M23 20C12 20 10 13 11 8c8 0 13 4 13 12M25 17c0-9 6-13 13-13 1 8-3 13-13 16" fill="#9fbd83" stroke="#fff4dc" stroke-width="1.6" stroke-linejoin="round"/><path d="M24 39c-5-3-9-3-14-2M24 39c5-3 9-3 14-2" fill="none" stroke="#9fbd83" stroke-width="2.2" stroke-linecap="round"/></svg></div><div><b>STEADY GAINS</b><small data-i18n="brandSub">30-day food + training planner</small></div></div>
   <div class="top-actions">
    <label class="language-control"><span data-i18n="language">LANGUAGE</span><select class="select" id="language"><option value="en">English</option><option value="fr">Français facile</option></select></label>
    <button class="ghost" id="largeTextBtn" type="button" data-i18n="largeText">Aa Larger text</button>
