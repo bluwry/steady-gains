@@ -12,6 +12,7 @@ import android.print.PrintAttributes;
 import android.print.PrintManager;
 import android.view.View;
 import android.view.Window;
+import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
@@ -41,6 +42,7 @@ public final class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
 
         Window window = getWindow();
+        window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
         window.setStatusBarColor(Color.rgb(24, 59, 44));
         window.setNavigationBarColor(Color.rgb(247, 245, 238));
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -228,7 +230,7 @@ public final class MainActivity extends Activity {
             return;
         }
         webView.evaluateJavascript(
-                "(function(){var m=document.getElementById('recipeModal');if(m&&m.classList.contains('open')){closeRecipe();return true;}var active=document.querySelector('.view.active');if(active&&active.id!=='planner'){var tab=document.querySelector('.tab[data-view=\"planner\"]');if(tab)tab.click();return true;}return false;})()",
+                "(function(){var p=document.getElementById('mealPicker');if(p&&p.classList.contains('open')){closeMealPicker();return true;}var m=document.getElementById('recipeModal');if(m&&m.classList.contains('open')){closeRecipe();return true;}var active=document.querySelector('.view.active');if(active&&active.id!=='planner'){var tab=document.querySelector('.tab[data-view=planner]');if(tab)tab.click();return true;}return false;})()",
                 value -> {
                     if (!"true".equals(value)) {
                         MainActivity.this.finish();
