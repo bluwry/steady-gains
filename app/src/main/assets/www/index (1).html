@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#183b2c">
+<meta name="description" content="A practical 30-day food and strength-training planner with family recipes, flexible priorities and simple progress tracking.">
+
+<link rel="icon" type="image/svg+xml" href="assets/steady-gains-mark.svg">
+<title>Steady Gains — Food & Training Planner</title>
+<style>
+
+:root{color-scheme:light;--green:#173d2d;--green-2:#28563e;--mint:#e6efe5;--canvas:#f3f5f0;--surface:#fff;--ink:#18251e;--muted:#718078;--line:#e4e9e2;--amber:#d99a4e;--radius:20px;--shadow:0 8px 28px rgba(24,49,34,.07)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--canvas)}
+body{margin:0;background:var(--canvas);color:var(--ink);font:400 15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.012em}
+button,input,select{font:inherit}button{cursor:pointer}img{display:block;max-width:100%}
+.app{max-width:1440px;margin:auto;padding:22px 30px 60px;display:grid;grid-template-columns:220px minmax(0,1fr);grid-template-areas:"top top" "hero hero" "nav main";gap:22px 28px;align-items:start}
+.topbar{grid-area:top;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 0 16px;border-bottom:1px solid var(--line);margin:0}
+.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:46px;height:46px;border-radius:15px;background:var(--green);display:grid;place-items:center;box-shadow:0 6px 14px #173d2d24}.brand-mark svg{width:32px;height:32px}.brand b{display:block;font-size:12px;letter-spacing:.16em}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}.language-control{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:10px;font-weight:800}.select,.ghost,.solid,.small-btn{min-height:42px;padding:9px 13px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-size:12px;font-weight:700}.solid{background:var(--green);border-color:var(--green);color:white}.ghost:active,.solid:active,.small-btn:active{transform:scale(.98)}
+.hero{grid-area:hero;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.8fr);align-items:center;gap:28px;position:relative;overflow:hidden;padding:34px 38px;border-radius:28px;background:linear-gradient(120deg,#143a29,#24543c 65%,#54745b);color:#fff;box-shadow:0 18px 40px #183b2c1c}
+.hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #ffffff20;border-radius:50%;right:-110px;top:-250px;box-shadow:0 0 0 40px #ffffff09,0 0 0 80px #ffffff06;pointer-events:none}
+.eyebrow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:850;color:#cbdccf}.hero h1{font-size:clamp(38px,4.5vw,58px);line-height:1.02;letter-spacing:-.055em;max-width:13ch;margin:12px 0}.hero p{max-width:55ch;margin:0;color:#dce8dd;font-size:14px;line-height:1.65}.hero-stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hero-stat{padding:15px;border:1px solid #ffffff25;background:#ffffff12;border-radius:16px;min-height:82px}.hero-stat b{display:block;font-size:23px;line-height:1.1}.hero-stat span{display:block;color:#d9e5db;font-size:11px;margin-top:6px;line-height:1.35}
+.nav{grid-area:nav;position:sticky;top:18px;display:grid;gap:6px;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);margin:0}.tab{display:flex;align-items:center;width:100%;min-height:49px;padding:0 14px;border:0;border-radius:13px;background:transparent;color:var(--muted);font-size:13px;font-weight:750;text-align:left}.tab.active{background:var(--mint);color:var(--green);box-shadow:inset 3px 0 #477b55}
+.view{display:none;min-width:0}.view.active{display:block;grid-area:main;animation:appear .18s ease}@keyframes appear{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:0 0 17px}.section-head h2{margin:0;font-size:26px;line-height:1.12;letter-spacing:-.045em}.section-head p{margin:5px 0 0;color:var(--muted);font-size:12px}
+.month-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}.month-stat{min-width:0;padding:15px 16px;background:var(--surface);border:1px solid var(--line);border-radius:16px}.month-stat span{display:block;color:var(--muted);font-size:10px;font-weight:750}.month-stat b{display:block;margin-top:5px;color:var(--green);font-size:23px;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.panel{padding:19px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 4px 18px #1b382408}.priority-panel{display:grid;grid-template-columns:minmax(180px,.7fr) 2fr;align-items:center;gap:18px;margin-bottom:13px}.priority-copy h3{margin:0 0 5px;font-size:16px}.priority-copy p{margin:0;color:var(--muted);font-size:12px}.mode-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.mode-card{min-height:76px;padding:10px;text-align:left;border:1px solid var(--line);border-radius:13px;background:#fafbf8;color:var(--ink)}.mode-card b{display:block;font-size:11px;line-height:1.3}.mode-card span{display:block;margin-top:5px;color:var(--muted);font-size:10px;line-height:1.3}.mode-card.active{background:var(--mint);border-color:#9db8a0;box-shadow:inset 0 0 0 1px #9db8a0}.mode-card.max.active{background:#f8efdf;border-color:#dfbd7c}.mode-note{margin:8px 2px 0;color:var(--muted);font-size:10px}
+.week-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.week-head h3{margin:0;font-size:15px}.week-controls{display:flex;gap:6px}.week-controls button{width:36px;height:36px;border:1px solid var(--line);border-radius:11px;background:#fff;font-size:20px;color:var(--green)}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin:13px 0 17px}.day{min-width:0;padding:10px 4px;border:1px solid var(--line);border-radius:13px;background:#fafbf8;color:var(--ink);text-align:center}.day .dlabel{display:block;color:var(--muted);font-size:8px;font-weight:850;letter-spacing:.08em}.day b{display:block;margin:3px 0;font-size:18px}.day em{display:block;overflow:hidden;color:var(--muted);font-size:8px;font-style:normal;text-overflow:ellipsis;white-space:nowrap}.day.active{background:var(--green);border-color:var(--green);color:white}.day.active .dlabel,.day.active em{color:#d8e6da}.day.done:not(.active){background:#edf4ec;border-color:#a9c1a8}
+.day-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:16px;border-top:1px solid var(--line)}.day-heading h3{margin:0;font-size:19px;letter-spacing:-.025em}.day-heading p{margin:3px 0 0;color:var(--muted);font-size:11px}.day-arrows{display:flex;gap:6px}.day-arrows button{min-height:38px;padding:7px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:11px;font-weight:700}
+.daily-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(220px,.75fr);gap:14px;margin-top:14px}.meals{display:grid;gap:10px}.meal{display:grid;grid-template-columns:112px minmax(0,1fr) auto;align-items:center;gap:13px;min-width:0;padding:10px;background:#fff;border:1px solid var(--line);border-radius:17px;transition:border-color .15s,box-shadow .15s}.meal:hover{border-color:#c7d6c6;box-shadow:0 7px 18px #1b38240a}.meal img{width:112px;height:104px;object-fit:cover;border-radius:12px;background:#edf0e9}.meal .kind{color:#a06e3e;font-size:9px;font-weight:850;letter-spacing:.13em;text-transform:uppercase}.meal h4{margin:4px 0;font-size:15px;line-height:1.25;letter-spacing:-.02em}.meal p{margin:0;color:var(--muted);font-size:11px;line-height:1.45}.meal .translation{margin-top:5px;color:#7a8b7d;font-size:10px}.meal-actions{display:grid;justify-items:center;gap:7px;padding:0 3px}.check{width:20px;height:20px;accent-color:var(--green)}.detail,.swap-btn{min-height:35px;padding:7px 9px;border:0;border-radius:9px;background:#eaf1e8;color:var(--green);font-size:10px;font-weight:800;white-space:nowrap}.swap-btn{background:#f7f1e4;color:#795b2d}
+.side-stack{display:grid;gap:10px;align-content:start}.sidebox{padding:15px;border:1px solid var(--line);border-radius:16px;background:#f8faf6}.sidebox h4{margin:0 0 9px;font-size:13px}.sidebox p,.sidebox li{color:var(--muted);font-size:11px;line-height:1.55}.sidebox ul{margin:0;padding-left:17px}.progress-track{height:7px;margin:9px 0;background:#e5ebe4;border-radius:20px;overflow:hidden}.progress-track span{display:block;width:0;height:100%;background:#5b9369;border-radius:20px;transition:width .2s}.training-check{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700}.callout{padding:12px 14px;border-left:3px solid var(--amber);border-radius:0 13px 13px 0;background:#fff7eb;color:#73583b;font-size:11px;line-height:1.5}.fine{margin:13px 2px;color:var(--muted);font-size:10px;line-height:1.55}
+.recipe-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.search{flex:1 1 100%;min-height:45px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:white;font-size:14px}.filter{min-height:36px;padding:8px 12px;border:1px solid var(--line);border-radius:99px;background:#fff;color:var(--muted);font-size:10px;font-weight:800}.filter.active{background:var(--green);border-color:var(--green);color:#fff}.recipe-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:13px}.recipe-card{display:flex;min-width:0;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:17px;background:#fff;box-shadow:0 4px 16px #1b382406}.recipe-card img{width:100%;height:170px;object-fit:cover;background:#edf0e9}.recipe-card .body{display:flex;flex:1;flex-direction:column;padding:13px}.recipe-card .meta{color:#a06e3e;font-size:9px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}.recipe-card h3{margin:5px 0;font-size:14px;line-height:1.3}.recipe-card p{margin:0 0 10px;color:var(--muted);font-size:11px;line-height:1.45}.card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}.tag{padding:5px 8px;border-radius:99px;background:#edf3eb;color:#50705a;font-size:9px;font-weight:800}.card-actions{display:flex;align-items:center;gap:6px}.favorite-btn,.remove-item{border:1px solid var(--line);border-radius:9px;background:#fff;color:#a66f28;padding:6px 8px;font-size:14px}.favorite-btn.active{background:#fff3d9;border-color:#e5c47f}.empty-state{grid-column:1/-1;padding:25px;border:1px dashed #cbd5c8;border-radius:15px;text-align:center;color:var(--muted)}
+.training-grid,.shopping-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.workout-card,.shop-card{padding:17px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 4px 16px #1b382406}.workout-card h3{margin:5px 0 10px;font-size:17px}.workout-number{color:#a06e3e;font-size:9px;font-weight:850;letter-spacing:.14em}.workout-card ul{margin:0;padding-left:17px}.workout-card li{margin:7px 0;color:#526157;font-size:12px;line-height:1.5}.exercise-list{display:grid;gap:4px;margin:12px 0 0;padding:0;list-style:none}.exercise-check{display:flex;align-items:flex-start;gap:9px;padding:10px 7px;border-top:1px solid #edf0e9;border-radius:8px;font-size:12px;line-height:1.4}.exercise-check input{width:19px;height:19px;flex:0 0 auto;accent-color:var(--green)}.exercise-check.done span{text-decoration:line-through;color:#89958b}.note-panel{margin-top:13px;padding:15px;border:1px solid #dce7da;border-radius:16px;background:#edf3eb;font-size:12px;line-height:1.65}.shop-card h3{margin:0 0 10px;font-size:14px}.shop-item{display:flex;align-items:flex-start;gap:8px;padding:8px 0;border-top:1px solid #f0f1eb;color:#526157;font-size:11px}.shop-item input{margin-top:2px;accent-color:var(--green)}.shop-item.done span{text-decoration:line-through;color:#9aa39b}.custom-shop-form{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}.custom-shop-form input{flex:1;min-width:0;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:white;font-size:14px}.extra-shopping{margin-top:12px}.extra-shopping .shop-item{align-items:center;border-bottom:1px solid var(--line)}.extra-shopping .remove-item{margin-left:auto}
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.field{display:grid;gap:5px;color:var(--muted);font-size:10px;font-weight:750}.field input{width:100%;min-height:43px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-size:14px}.result-box{margin-top:12px;padding:13px;border:1px solid #dce7da;border-radius:13px;background:#edf3eb;color:#31563b;font-size:12px;line-height:1.6}.backup-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.footer{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;margin-top:4px;padding-top:15px;border-top:1px solid var(--line);color:var(--muted);font-size:10px}
+.recipe-modal,.meal-picker{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;padding:18px;background:#102318a8}.recipe-modal.open,.meal-picker.open{display:flex}.modal-card,.meal-picker-card{width:min(780px,100%);max-height:90dvh;overflow:auto;border-radius:22px;background:#fff;box-shadow:0 24px 80px #0004}.modal-image{width:100%;height:250px;object-fit:cover}.modal-body{padding:20px 23px 25px}.modal-top,.meal-picker-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.modal-top h2,.meal-picker-head h2{margin:0;font-size:23px;line-height:1.2}.close{width:39px;height:39px;flex:0 0 auto;border:1px solid var(--line);border-radius:50%;background:white;font-size:20px}.modal-meta{margin-top:6px;color:var(--muted);font-size:11px}.language-names{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.language-names span{padding:6px 9px;border-radius:8px;background:#f1f4ef;font-size:10px}.modal-columns{display:grid;grid-template-columns:1fr 1fr;gap:20px}.modal-columns h3{font-size:14px}.modal-columns li{margin-bottom:6px;font-size:12px;line-height:1.55}.portion-box{margin-top:15px;padding:12px;border-radius:12px;background:#edf3eb;font-size:11px;line-height:1.55}.meal-picker-card{width:min(550px,100%);padding:18px}.meal-picker-list{display:grid;gap:8px}.meal-choice{display:grid;grid-template-columns:60px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px;border:1px solid var(--line);border-radius:12px;background:white;text-align:left}.meal-choice img{width:60px;height:55px;object-fit:cover;border-radius:9px}.meal-choice strong{display:block;font-size:12px}.meal-choice small{display:block;margin-top:3px;color:var(--muted);font-size:10px}
+.toast{position:fixed;z-index:60;left:50%;bottom:20px;display:none;max-width:90vw;padding:11px 15px;transform:translateX(-50%);border-radius:12px;background:#1d3528;color:#fff;font-size:12px;box-shadow:var(--shadow)}.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.print-only{display:none}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d7a45d;outline-offset:2px}
+body.large-text{--body:17px}body.large-text .meal p,body.large-text .recipe-card p,body.large-text .sidebox p,body.large-text .sidebox li,body.large-text .modal-columns li{font-size:14px}body.rtl{direction:rtl}body.rtl .modal-columns ul,body.rtl .modal-columns ol{padding-right:18px;padding-left:0}body.rtl .callout{border-left:0;border-right:3px solid var(--amber);border-radius:13px 0 0 13px}
+@media(max-width:1050px){.app{padding:18px 20px 55px;grid-template-columns:185px minmax(0,1fr);gap:18px}.hero{padding:27px}.hero h1{font-size:43px}.daily-layout{grid-template-columns:1fr}.side-stack{grid-template-columns:repeat(2,minmax(0,1fr))}.callout{grid-column:1/-1}.recipe-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mode-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){
+ body{padding:env(safe-area-inset-top) 0 calc(82px + env(safe-area-inset-bottom));background:var(--canvas)}
+ .app{display:flex;flex-direction:column;gap:13px;width:100%;max-width:620px;padding:9px 13px 24px}
+ .topbar{width:100%;align-items:center;gap:8px;padding:2px 0 10px}
+ .brand{gap:8px}.brand-mark{width:38px;height:38px;border-radius:12px}.brand-mark svg{width:27px;height:27px}.brand b{font-size:10px}.brand small{font-size:9px}
+ .top-actions{gap:5px}.language-control>span{display:none}.select,.ghost{min-height:37px;padding:7px 8px;font-size:10px}.top-actions .ghost:last-child{display:none}
+ .hero{display:grid;grid-template-columns:minmax(0,1fr);gap:13px;width:100%;min-height:0;padding:19px 17px 16px;border-radius:21px}
+ .hero:after{width:250px;height:250px;right:-100px;top:-160px}
+ .hero h1{max-width:18ch;font-size:clamp(29px,7.5vw,36px);line-height:1.04;margin:8px 0 9px;letter-spacing:-.05em}
+ .hero h1 br{display:none}.hero p{max-width:52ch;font-size:11px;line-height:1.48}
+ .hero-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .hero-stat{min-width:0;min-height:62px;padding:9px 7px;border-radius:12px}.hero-stat b{font-size:clamp(13px,3.6vw,17px)}.hero-stat span{font-size:8px;line-height:1.25;margin-top:4px}
+ .nav{position:fixed;z-index:30;left:9px;right:9px;top:auto;bottom:calc(7px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin:0;padding:6px;border:1px solid #dfe7dc;border-radius:18px;background:#fffefaed;backdrop-filter:blur(18px);box-shadow:0 8px 30px #172c1d22}
+ .tab{display:flex;justify-content:center;align-items:center;min-width:0;min-height:49px;padding:5px 1px;border-radius:12px;text-align:center;white-space:normal;font-size:9px;line-height:1.12}.tab.active{box-shadow:inset 0 0 0 1px #cbdcc9}
+ .view.active{width:100%;min-width:0}.section-head{align-items:flex-start;margin:3px 1px 12px}.section-head h2{font-size:21px;line-height:1.14}.section-head p{font-size:10px;line-height:1.4}
+ .month-summary{gap:6px;margin-bottom:10px}.month-stat{padding:10px 8px;border-radius:13px}.month-stat span{font-size:8px;line-height:1.25}.month-stat b{font-size:17px;margin-top:4px}
+ .panel{padding:13px;border-radius:17px}.priority-panel{grid-template-columns:1fr;gap:10px}.priority-copy h3{font-size:14px}.priority-copy p{font-size:10px}.mode-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.mode-card{min-height:65px;padding:8px;border-radius:11px}.mode-card b{font-size:10px}.mode-card span{font-size:9px}
+ .week-head h3{font-size:13px}.week-controls button{width:33px;height:33px}.days{gap:4px;margin:10px 0 14px}.day{padding:7px 1px;border-radius:10px}.day .dlabel{font-size:7px}.day b{font-size:14px}.day em{font-size:7px}
+ .day-heading{align-items:center;gap:6px;padding-top:13px}.day-heading h3{font-size:16px}.day-heading p{font-size:9px}.day-arrows{gap:4px}.day-arrows button{min-height:35px;padding:6px 7px;font-size:9px}
+ .daily-layout{display:grid;grid-template-columns:1fr;gap:10px;margin-top:11px}.meals{gap:8px}
+ .meal{grid-template-columns:72px minmax(0,1fr)!important;grid-template-areas:"photo copy" "actions actions";align-items:start;gap:8px 10px;padding:9px;border-radius:14px}
+ .meal>img{grid-area:photo;width:72px;height:72px;border-radius:10px}.meal>div:not(.meal-actions){grid-area:copy;min-width:0}.meal .kind{font-size:8px}.meal h4{font-size:13px;line-height:1.25;margin:3px 0 4px}.meal p{font-size:10px;line-height:1.4}.meal .translation{display:none}
+ .meal-actions{grid-area:actions;display:flex;align-items:center;justify-content:flex-end;gap:7px;min-width:0;padding:0}.meal-actions .check{margin-right:auto;width:21px;height:21px}.meal-actions .detail,.meal-actions .swap-btn{max-width:none;min-height:35px;padding:7px 10px;font-size:10px;white-space:nowrap}
+ .side-stack{grid-template-columns:1fr;gap:8px}.sidebox{padding:12px;border-radius:14px}.sidebox h4{font-size:12px}.sidebox p,.sidebox li{font-size:10px}.callout{font-size:10px;padding:10px 11px}
+ .recipe-tools{display:flex;gap:6px;flex-wrap:wrap}.recipe-tools .search{flex:1 0 100%;min-width:0;min-height:43px;font-size:14px}.filter{min-height:33px;padding:7px 9px;font-size:9px}.recipe-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.recipe-card{border-radius:13px}.recipe-card img{height:112px}.recipe-card .body{padding:9px}.recipe-card .meta{font-size:7px}.recipe-card h3{font-size:12px}.recipe-card p{font-size:9px;line-height:1.35}.tag{font-size:8px}.favorite-btn{font-size:12px}
+ .training-grid,.shopping-grid,.profile-grid{grid-template-columns:1fr;gap:9px}.workout-card,.shop-card{padding:14px;border-radius:15px}.workout-card h3{font-size:16px}.workout-card li,.shop-item{font-size:11px}.exercise-check{min-height:45px;padding:9px 5px;font-size:11px}.shop-card h3{font-size:13px}.shop-item{min-height:40px}
+ .field-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.field input,.custom-shop-form input{min-height:43px;font-size:16px}.result-box,.note-panel{padding:12px;font-size:11px}.footer{width:100%;flex-direction:column;font-size:9px;margin:5px 0 0;padding-top:12px}
+ .recipe-modal,.meal-picker{align-items:flex-end;padding:0}.modal-card,.meal-picker-card{width:100%;max-height:91dvh;border-radius:21px 21px 0 0;padding-bottom:env(safe-area-inset-bottom)}.modal-image{height:165px}.modal-body{padding:14px 15px 20px}.modal-top h2{font-size:19px}.modal-columns{grid-template-columns:1fr;gap:0}.modal-columns li{font-size:11px}.meal-picker-card{padding:16px 14px calc(16px + env(safe-area-inset-bottom))}
+ .toast{bottom:calc(74px + env(safe-area-inset-bottom))}
+}
+@media(max-width:390px){.app{padding-left:10px;padding-right:10px}.hero{padding:17px 14px}.hero h1{font-size:29px}.hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-stat b{font-size:17px}.meal{grid-template-columns:66px minmax(0,1fr)!important}.meal>img{width:66px;height:68px}.meal h4{font-size:12px}.meal-actions .detail,.meal-actions .swap-btn{font-size:9px;padding:7px 8px}.recipe-grid{gap:7px}.recipe-card img{height:100px}}
+@media(min-width:701px){body:not([data-view="planner"]) .hero{display:none}.recipe-tools .search{flex-basis:250px}.recipe-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media print{body{background:#fff}.app{display:block;max-width:none;padding:0}.topbar,.hero,.nav,.priority-panel,.week-head,.days,.day-arrows,.side-stack,.footer,.no-print{display:none!important}.view{display:none!important}#planner.view{display:block!important}.panel{box-shadow:none;border:0;padding:0}.daily-layout{display:block}.meal{break-inside:avoid}.print-only{display:block!important}}
+
+
+/* Product redesign: app shell, dashboard hierarchy and purposeful screen layouts */
+:root{--canvas:#f5f6f2;--surface:#fff;--ink:#17251d;--muted:#718078;--green:#173e2c;--green2:#2f6848;--line:#e5eae3;--mint:#eaf1e8;--radius:18px}
+body{background:var(--canvas);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.app{max-width:1480px;min-height:100dvh;margin:0 auto;padding:22px 30px 28px;display:grid;grid-template-columns:218px minmax(0,1fr);grid-template-areas:"top top" "nav main" "foot foot";gap:22px 26px;align-items:start}
+.topbar{grid-area:top;position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 0 15px;margin:0;background:var(--canvas);border-bottom:1px solid var(--line)}
+.brand-mark{width:44px;height:44px;border-radius:14px}.brand b{font-size:12px;letter-spacing:.15em}.brand small{font-size:11px}
+.top-actions .select,.top-actions .ghost{min-height:40px;border-radius:11px}
+.nav{grid-area:nav;position:sticky;top:82px;display:flex;flex-direction:column;gap:5px;margin:0;padding:9px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 8px 25px #173d2d0a}
+.tab{display:flex;align-items:center;justify-content:flex-start;gap:11px;min-height:48px;padding:0 13px;border-radius:12px;font-size:12px;font-weight:750;color:#66746a}
+.tab:before{display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:#f2f5f0;color:#607765;font-size:13px}
+.tab[data-view="planner"]:before{content:"▦"}.tab[data-view="recipes"]:before{content:"♨"}.tab[data-view="training"]:before{content:"↗"}.tab[data-view="shopping"]:before{content:"☷"}.tab[data-view="profile"]:before{content:"◉"}
+.tab.active{background:#eaf1e8;color:var(--green);box-shadow:none}.tab.active:before{background:#dce9da;color:var(--green)}
+.view.active{grid-area:main;min-width:0;animation:appear .18s ease}
+#planner>.section-head{margin:0 0 14px}
+.section-head h2{font-size:25px;letter-spacing:-.045em}.section-head p{font-size:12px}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,.8fr);align-items:center;gap:22px;margin:0 0 15px;padding:25px 28px;border-radius:22px;background:linear-gradient(118deg,#173d2c 0%,#24553b 68%,#416a4d 100%);box-shadow:0 12px 30px #173d2d18}
+.hero h1{max-width:18ch;margin:7px 0 8px;font-size:clamp(30px,3.2vw,43px);line-height:1.05;letter-spacing:-.055em}
+.hero p{max-width:55ch;font-size:12px;line-height:1.55}
+.hero-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.hero-stat{min-height:67px;padding:11px 13px;border-radius:13px}.hero-stat b{font-size:19px}.hero-stat span{font-size:10px}
+.month-summary{gap:9px;margin:0 0 12px}.month-stat{padding:13px 15px;border-radius:14px}.month-stat b{font-size:21px}
+.priority-panel{grid-template-columns:minmax(160px,.7fr) minmax(0,2fr);padding:16px 18px;margin-bottom:12px}
+.mode-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.mode-card{min-height:69px;padding:9px;border-radius:11px}
+.panel{border-radius:17px;box-shadow:0 2px 10px #173d2d08}
+.days{gap:6px;margin:12px 0 16px}.day{padding:10px 3px;border-radius:12px}.day.active{box-shadow:0 5px 12px #173d2d24}
+.day-heading{padding-top:15px}.day-heading h3{font-size:20px}.day-arrows button{min-height:37px;border-radius:10px}
+.daily-layout{grid-template-columns:minmax(0,1.55fr) minmax(225px,.7fr);gap:12px;margin-top:13px}
+.meals{gap:9px}
+.meal{grid-template-columns:100px minmax(0,1fr) 104px;gap:12px;padding:10px;border-radius:15px}
+.meal img{width:100px;height:100px;border-radius:11px}
+.meal h4{font-size:14px;line-height:1.28}.meal p{font-size:11px;line-height:1.45}
+.meal-actions{grid-template-columns:1fr;justify-items:stretch;align-content:center;gap:6px;padding:0 2px}
+.meal-actions .check{justify-self:end;margin:0 7px 2px 0;width:19px;height:19px}
+.meal-actions .detail,.meal-actions .swap-btn{width:100%;min-height:34px;padding:7px 8px;border-radius:9px;font-size:10px}
+.side-stack{gap:9px}.sidebox{padding:14px;border-radius:14px}.sidebox h4{font-size:12px}
+.recipe-tools{gap:8px}.recipe-tools .search{flex:1 1 100%;min-height:43px;border-radius:11px}
+.recipe-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.recipe-card{border-radius:15px}.recipe-card img{height:155px}.recipe-card .body{padding:12px}
+.training-grid,.shopping-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.workout-card,.shop-card{padding:16px;border-radius:16px}
+.profile-grid{grid-template-columns:1fr 1fr;gap:12px}
+.progress-overview{margin-bottom:12px}
+.footer{grid-area:foot}
+@media(max-width:1000px) and (min-width:701px){.app{grid-template-columns:175px minmax(0,1fr);padding:17px;gap:17px}.daily-layout{grid-template-columns:1fr}.side-stack{grid-template-columns:repeat(2,minmax(0,1fr))}.callout{grid-column:1/-1}.recipe-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}.hero-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){
+ body{padding:env(safe-area-inset-top) 0 calc(82px + env(safe-area-inset-bottom))}
+ .app{display:flex;flex-direction:column;gap:12px;width:100%;min-height:100dvh;padding:8px 13px 22px}
+ .topbar{position:relative;top:auto;width:100%;padding:2px 0 9px;gap:8px}
+ .brand{gap:8px}.brand-mark{width:37px;height:37px;border-radius:11px}.brand-mark svg{width:26px;height:26px}.brand b{font-size:10px}.brand small{font-size:9px}
+ .top-actions{gap:5px}.top-actions .select,.top-actions .ghost{min-height:35px;padding:6px 8px;font-size:10px}.top-actions .ghost:last-child{display:none}
+ .nav{position:fixed;z-index:30;left:9px;right:9px;top:auto;bottom:calc(7px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin:0;padding:5px;border:1px solid #e1e8df;border-radius:17px;background:#fffefaed;backdrop-filter:blur(18px);box-shadow:0 8px 28px #173d2d20}
+ .tab{display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0;min-height:51px;padding:4px 1px;border-radius:11px;text-align:center;font-size:9px;line-height:1.1}
+ .tab:before{width:21px;height:20px;border-radius:6px;font-size:12px}
+ .tab.active{box-shadow:inset 0 0 0 1px #d3e1d0}
+ .view.active{width:100%;min-width:0}
+ .section-head{align-items:flex-start;margin:2px 0 10px}.section-head h2{font-size:21px}.section-head p{font-size:10px}
+ .hero{grid-template-columns:1fr;gap:12px;padding:18px 16px 14px;margin-bottom:11px;border-radius:18px}
+ .hero h1{max-width:20ch;font-size:clamp(27px,7vw,34px);line-height:1.05}.hero h1 br{display:none}
+ .hero p{font-size:11px;line-height:1.45}
+ .hero-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .hero-stat{min-width:0;min-height:58px;padding:8px 6px;border-radius:10px}.hero-stat b{font-size:clamp(12px,3.5vw,16px)}.hero-stat span{font-size:8px;line-height:1.2}
+ .month-summary{gap:6px;margin-bottom:9px}.month-stat{padding:10px 8px;border-radius:12px}.month-stat span{font-size:8px;line-height:1.2}.month-stat b{font-size:17px}
+ .priority-panel{grid-template-columns:1fr;gap:9px;padding:12px;margin-bottom:9px}.priority-copy h3{font-size:13px}.priority-copy p{font-size:10px}
+ .mode-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.mode-card{min-height:59px;padding:8px}.mode-card b{font-size:10px}.mode-card span{font-size:9px}
+ .panel{padding:12px;border-radius:15px}
+ .week-head h3{font-size:13px}.week-controls button{width:32px;height:32px}
+ .days{gap:4px;margin:9px 0 13px}.day{padding:7px 1px;border-radius:9px}.day .dlabel{font-size:7px}.day b{font-size:14px}.day em{font-size:7px}
+ .day-heading{align-items:center;gap:5px;padding-top:12px}.day-heading h3{font-size:16px}.day-heading p{font-size:9px}.day-arrows{gap:4px}.day-arrows button{min-height:34px;padding:6px 7px;font-size:9px}
+ .daily-layout{grid-template-columns:1fr;gap:9px;margin-top:10px}.meals{gap:8px}
+ .meal{grid-template-columns:68px minmax(0,1fr)!important;grid-template-areas:"photo copy" "actions actions";align-items:start;gap:8px 10px;padding:9px;border-radius:13px}
+ .meal>img{grid-area:photo;width:68px;height:68px;border-radius:9px}.meal>div:not(.meal-actions){grid-area:copy;min-width:0}
+ .meal .kind{font-size:8px}.meal h4{font-size:13px;line-height:1.25;margin:2px 0 4px}.meal p{font-size:10px;line-height:1.35}.meal .translation{display:none}
+ .meal-actions{grid-area:actions;display:flex;flex-direction:row;align-items:center;justify-content:flex-end;gap:7px;min-width:0;padding:0}
+ .meal-actions .check{margin:0 auto 0 2px;width:20px;height:20px}.meal-actions .detail,.meal-actions .swap-btn{width:auto;min-height:34px;padding:7px 10px;font-size:10px}
+ .side-stack{grid-template-columns:1fr;gap:8px}.sidebox{padding:11px}.sidebox h4{font-size:12px}.sidebox p,.sidebox li{font-size:10px}
+ .recipe-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:9px}.recipe-card{border-radius:12px}.recipe-card img{height:112px}.recipe-card .body{padding:9px}.recipe-card h3{font-size:12px}.recipe-card p{font-size:9px}
+ .training-grid,.shopping-grid,.profile-grid{grid-template-columns:1fr;gap:8px}.workout-card,.shop-card{padding:13px}.field-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .footer{width:100%;flex-direction:column;margin:4px 0 0;padding-top:11px;font-size:9px}
+ .recipe-modal,.meal-picker{align-items:flex-end;padding:0}.modal-card,.meal-picker-card{width:100%;max-height:91dvh;border-radius:20px 20px 0 0;padding-bottom:env(safe-area-inset-bottom)}.modal-image{height:160px}.modal-body{padding:13px 14px 19px}.modal-columns{grid-template-columns:1fr;gap:0}.modal-columns li{font-size:11px}.toast{bottom:calc(74px + env(safe-area-inset-bottom))}
+}
+@media(max-width:390px){.app{padding-left:10px;padding-right:10px}.hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-stat b{font-size:16px}.meal{grid-template-columns:62px minmax(0,1fr)!important}.meal>img{width:62px;height:64px}.meal h4{font-size:12px}.meal-actions .detail,.meal-actions .swap-btn{font-size:9px;padding:7px 8px}}
+
+
+/* Meal cards are task cards, not squeezed rows */
+.meal{position:relative;grid-template-columns:104px minmax(0,1fr) 108px;gap:13px;padding:12px}
+.meal-content{min-width:0}.meal-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.meal-state{padding:4px 7px;border-radius:99px;background:#f1f4ef;color:#758177;font-size:8px;font-weight:850;letter-spacing:.08em}
+.meal.is-done{border-color:#b9cfb8;background:#fbfdf9}.meal.is-done .meal-state{background:#e5f0e3;color:#32613d}
+.meal-check-label{display:flex;align-items:center;justify-content:flex-end;gap:6px;color:#66746a;font-size:9px;font-weight:750}
+.meal-check-label .check{width:18px;height:18px}
+@media(max-width:700px){.meal{grid-template-columns:68px minmax(0,1fr)!important;grid-template-areas:"photo copy" "actions actions";gap:8px 10px;padding:9px}.meal-content{grid-area:copy}.meal-heading{justify-content:flex-start;gap:7px}.meal-state{font-size:7px;padding:3px 5px}.meal-check-label{margin-right:auto;font-size:9px}.meal-actions{justify-content:flex-end}.meal-actions .check{margin:0}.meal-actions .detail,.meal-actions .swap-btn{width:auto}}
+@media(max-width:390px){.meal{grid-template-columns:62px minmax(0,1fr)!important}.meal-heading{gap:5px}.meal-state{font-size:6px}}
+
+/* Declutter: the planner comes first */
+.hero{display:none}
+.app{grid-template-areas:"top top" "nav main"}
+.meal:not(.is-done) .meal-state{display:none}
+
+/* Phone redesign: today first */
+@media(max-width:700px){
+body{background:#fff}
+.app{padding:12px 14px 96px;gap:14px}
+.topbar{padding-bottom:10px}.brand small,.brand-mark{display:none}
+.top-actions{flex-wrap:nowrap}.language-control{font-size:0}
+#planner.active{display:flex;flex-direction:column;gap:14px}
+#planner .section-head,#monthSummary{display:none}
+#planner .priority-panel{order:2}
+#planner .panel{border:0;box-shadow:none;padding:0;margin:0}
+#planner .day-heading p,#planner .meal-content p{display:none}
+.days{gap:4px}.days button{border:0;border-radius:99px}
+.meal{grid-template-columns:96px minmax(0,1fr)!important;border:0!important;border-radius:16px;background:#f3f6f1!important}
+.meal img{width:96px!important;height:96px!important;object-fit:cover;border-radius:12px}
+.meal h3,.meal h4{font-size:17px;line-height:1.25}
+.nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;margin:0!important;border-radius:0!important;z-index:20}
+}
+</style>
+</head>
+<body data-view="planner">
+<div class="app">
+ <header class="topbar">
+  <div class="brand"><div class="brand-mark" aria-label="Steady Gains logo"><svg viewBox="0 0 48 48" role="img" aria-hidden="true"><path d="M7 31h34M9 25v12M14 27v8M34 27v8M39 25v12" fill="none" stroke="#fff4dc" stroke-width="3.2" stroke-linecap="round"/><path d="M24 30V17" fill="none" stroke="#fff4dc" stroke-width="3.2" stroke-linecap="round"/><path d="M23 20C12 20 10 13 11 8c8 0 13 4 13 12M25 17c0-9 6-13 13-13 1 8-3 13-13 16" fill="#9fbd83" stroke="#fff4dc" stroke-width="1.6" stroke-linejoin="round"/><path d="M24 39c-5-3-9-3-14-2M24 39c5-3 9-3 14-2" fill="none" stroke="#9fbd83" stroke-width="2.2" stroke-linecap="round"/></svg></div><div><b>STEADY GAINS</b><small data-i18n="brandSub">30-day food + training planner</small></div></div>
+  <div class="top-actions">
+   <label class="language-control"><span data-i18n="language">LANGUAGE</span><select class="select" id="language"><option value="en">English</option><option value="fr">Français facile</option></select></label>
+   <button class="ghost" id="largeTextBtn" type="button" data-i18n="largeText">Aa Larger text</button>
+   <button class="ghost" type="button" onclick="printDay()" data-i18n="print">Print</button>
+  </div>
+ </header>
+
+ <nav class="nav" aria-label="Main sections" role="tablist"><button class="tab active" role="tab" aria-selected="true" data-view="planner" data-i18n="navPlanner">My month</button><button class="tab" role="tab" aria-selected="false" data-view="recipes" data-i18n="navRecipes">Recipes</button><button class="tab" data-view="training" data-i18n="navTraining">Training</button><button class="tab" data-view="shopping" data-i18n="navShopping">Shopping list</button><button class="tab" data-view="profile" data-i18n="navProfile">My progress</button></nav>
+ <section class="view active" id="planner">
+  <div class="section-head"><div><h2 data-i18n="monthHeading">Your month, made manageable</h2><p data-i18n="monthSub">Choose a day, then open a meal for the full recipe.</p></div></div>
+ <section class="hero">
+  <div><div class="eyebrow" data-i18n="eyebrow">A smarter month starts here</div><h1 data-i18n="heroTitle">Build a routine that lasts.</h1><p data-i18n="heroCopy">A flexible 30-day food and strength plan built around satisfying family meals, useful variety and a gradual return to training. Choose the priority that fits your life.</p></div>
+  <div class="hero-stats"><div class="hero-stat"><b>30 days</b><span data-i18n="stat1">A clear month-long plan</span></div><div class="hero-stat"><b>15+</b><span data-i18n="stat2">Family-friendly recipes</span></div><div class="hero-stat"><b>3 days</b><span data-i18n="stat3">Strength sessions each week</span></div><div class="hero-stat"><b>2 languages</b><span data-i18n="stat4">English and easy French</span></div></div>
+ </section>
+  <div class="month-summary" id="monthSummary" aria-label="Month progress">
+   <div class="month-stat"><span data-i18n="monthMealsLabel">Meals checked</span><b id="monthMealsDone">0 / 120</b></div>
+   <div class="month-stat"><span data-i18n="monthTrainingLabel">Sessions completed</span><b id="monthTrainingDone">0 / 13</b></div>
+   <div class="month-stat"><span data-i18n="monthDaysLabel">Full days</span><b id="monthDaysDone">0 / 30</b></div>
+  </div>
+  <div class="panel priority-panel">
+   <div class="priority-copy"><h3 data-i18n="priorityTitle">What matters most this month?</h3><p data-i18n="prioritySub">Change the menu whenever life changes. Your progress stays saved.</p></div>
+   <div><div class="mode-grid" id="modeGrid"></div><p class="mode-note" id="modeNote"></p></div>
+  </div>
+  <div class="panel">
+   <div class="week-head"><h3 id="weekLabel">Week 1 · Days 1–7</h3><div class="week-controls"><button onclick="shiftWeek(-1)" aria-label="Previous week">‹</button><button onclick="shiftWeek(1)" aria-label="Next week">›</button></div></div>
+   <div class="days" id="days"></div>
+   <div class="day-heading"><div><h3 id="dayTitle">Day 1</h3><p id="daySubtitle">A steady start: eat well and keep your training manageable.</p></div><div class="day-arrows"><button onclick="changeDay(-1)" data-i18n="previous">← Previous</button><button onclick="changeDay(1)" data-i18n="next">Next →</button></div></div>
+   <div class="daily-layout"><div class="meals" id="meals"></div><aside class="side-stack">
+    <div class="sidebox"><h4 data-i18n="checkIn">Today's check-in</h4><div style="display:flex;justify-content:space-between;font-size:11px"><span data-i18n="mealsDone">Meals completed</span><b id="mealCount">0 / 4</b></div><div class="progress-track"><span id="mealProgress"></span></div><label class="training-check"><input type="checkbox" id="trainingCheck" class="check"><span data-i18n="trainingDone">Training or recovery completed</span></label><p id="workoutHint"></p></div>
+    <div class="sidebox"><h4 data-i18n="portionGuide">A simple plate guide</h4><ul id="portionList"><li>Include a clear protein source at lunch and dinner.</li><li>Add rice, pasta, potatoes or bread to match your appetite and activity.</li><li>Include vegetables or fruit across the day.</li></ul></div>
+    <div class="callout" data-i18n="familyCallout"><b>One family meal, flexible plates.</b> The recipes make four servings. Everyone can serve themselves; your serving guide is a starting point, not a rule.</div>
+   </aside></div>
+  </div>
+  <p class="fine" data-i18n="safetyNote">This is a general planning tool, not a medical prescription. Food quantities are flexible starting points. Your weight is not assumed, and no fixed calorie target is set.</p>
+ </section>
+ <section class="view" id="recipes">
+  <div class="section-head"><div><h2 data-i18n="recipeHeading">Good food, clearly explained</h2><p data-i18n="recipeSub">Family portions, practical steps and a separate serving guide for you.</p></div></div>
+  <div class="recipe-tools"><input id="recipeSearch" class="search" type="search" placeholder="Search a dish or ingredient…" data-placeholder="searchPlaceholder"><button class="filter active" data-filter="all" data-i18n="allRecipes">All</button><button class="filter" data-filter="chicken" data-i18n="filterChicken">Chicken</button><button class="filter" data-filter="beef" data-i18n="filterBeef">Beef & lamb</button><button class="filter" data-filter="eggs" data-i18n="filterEggs">Eggs</button><button class="filter" data-filter="plants" data-i18n="filterPlants">Beans & lentils</button><button class="filter" data-filter="favorites" data-i18n="favorites">★ Favorites</button><span id="recipeCount" class="fine" style="margin:0"></span></div>
+  <div class="recipe-grid" id="recipeGrid"></div>
+ </section>
+ <section class="view" id="training">
+  <div class="section-head"><div><h2 data-i18n="trainingHeading">Return to strength, one session at a time</h2><p data-i18n="trainingSub">Three full-body sessions each week. Start easier than you think you need to.</p></div></div>
+  <div class="training-grid" id="workouts"></div>
+  <div class="note-panel" data-i18n="trainingNote"><b>Your first-month rule:</b> For the first two weeks, do two comfortable working sets and finish with around 2–3 good reps still possible. In weeks three and four, add a third set only if recovery feels good. Warm up, use controlled form and stop any movement that causes sharp pain.</div>
+ </section>
+ <section class="view" id="shopping">
+  <div class="section-head"><div><h2 data-i18n="shoppingHeading">A useful shopping list</h2><p data-i18n="shoppingSub">A flexible weekly stock-up. Tick off what is already in your kitchen.</p></div><button class="ghost" onclick="clearShop()" data-i18n="resetList">Reset ticks</button></div>
+  <form class="custom-shop-form" id="customShopForm">
+   <label class="sr-only" for="customShopInput" data-i18n="customItemLabel">Add an item</label>
+   <input id="customShopInput" type="text" maxlength="80" autocomplete="off" placeholder="Add something to the list…" data-placeholder="customItemPlaceholder">
+   <button class="solid" type="submit" data-i18n="addItem">Add item</button>
+   <button class="ghost" type="button" id="copyShoppingBtn" data-i18n="copyList">Copy list</button>
+  </form>
+  <div class="panel shopping-progress"><div class="shopping-progress-top"><strong data-i18n="shoppingProgress">Shopping progress</strong><span id="shoppingCount">0 / 0</span></div><div class="progress-track"><span id="shoppingProgressBar"></span></div></div>
+  <div class="shopping-grid" id="shoppingGrid"></div>
+  <p class="fine" data-i18n="shoppingNote">Choose seasonal produce, local cuts and store brands where they make sense. You do not need to buy everything at once.</p>
+ </section>
+ <section class="view" id="profile">
+  <div class="section-head"><div><h2 data-i18n="progressHeading">Your details, your pace</h2><p data-i18n="progressSub">Keep a simple record. Do not guess your weight or chase daily changes.</p></div></div>
+  <div class="panel progress-overview"><div class="progress-overview-head"><div><h3 data-i18n="weeklyProgress">Your consistency, week by week</h3><p data-i18n="weeklyProgressSub">A quick look at meals and training you have checked off.</p></div></div><div id="progressWeeks" class="progress-weeks"></div></div>
+  <div class="profile-grid">
+   <div class="panel"><h3 data-i18n="baseline">Your starting point</h3><div class="field-grid"><label class="field"><span data-i18n="height">Height (cm)</span><input id="height" type="number" min="100" max="230" step="0.5" value="179"></label><label class="field"><span data-i18n="age">Age (optional)</span><input id="age" type="number" min="13" max="100" placeholder="—"></label><label class="field"><span data-i18n="weight1">Morning 1 (kg)</span><input id="w1" type="number" min="25" max="300" step="0.1" placeholder="—"></label><label class="field"><span data-i18n="weight2">Morning 2 (kg)</span><input id="w2" type="number" min="25" max="300" step="0.1" placeholder="—"></label><label class="field"><span data-i18n="weight3">Morning 3 (kg)</span><input id="w3" type="number" min="25" max="300" step="0.1" placeholder="—"></label></div><div class="result-box" id="proteinResult" aria-live="polite">Enter three morning readings to see an average. An adult protein estimate is shown only when age is confirmed as 18 or older.</div><p class="fine" data-i18n="weighTip">Weigh on the same scale, after using the bathroom and before eating or drinking. Compare averages over time, not single readings.</p></div>
+   <div class="panel"><h3 data-i18n="saveProgress">Keep your progress safe</h3><p class="fine" data-i18n="saveCopy">Your checkmarks and profile are saved in this browser on this device. Download a backup before changing devices or clearing browser data.</p><div class="backup-row"><button class="solid" onclick="exportBackup()" data-i18n="downloadBackup">Download backup</button><button class="ghost" onclick="document.getElementById('restoreFile').click()" data-i18n="restoreBackup">Restore backup</button><input id="restoreFile" type="file" accept="application/json,.json" hidden></div><p class="fine" data-i18n="noWeight">No weight or calorie target is assumed. If you are under 18, have a medical condition, or are losing weight without trying, seek guidance from a qualified clinician.</p></div>
+  </div>
+ </section>
+ <footer class="footer"><span data-i18n="footerLeft">Made for everyday use, not perfection.</span><span>STEADY GAINS · ANDROID</span></footer>
+</div>
+<div class="recipe-modal" id="recipeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><img class="modal-image" id="modalImage" src="" alt=""><div class="modal-body"><div class="modal-top"><div><h2 id="modalTitle"></h2><div class="modal-meta" id="modalMeta"></div></div><button class="close" onclick="closeRecipe()" aria-label="Close">×</button></div><div class="language-names" id="modalNames"></div><div class="modal-columns"><section><h3 id="ingredientsTitle">Ingredients · 4 servings</h3><ul id="modalIngredients"></ul></section><section><h3 id="methodTitle">How to make it</h3><ol id="modalMethod"></ol></section></div><div class="portion-box" id="modalPortion"></div><div class="modal-actions"><button class="solid" id="addIngredientsBtn" type="button" onclick="addRecipeIngredients(currentRecipeId)" data-i18n="addIngredients">＋ Add ingredients to shopping list</button></div></div></div></div>
+<div class="meal-picker" id="mealPicker" role="dialog" aria-modal="true" aria-labelledby="mealPickerTitle"><div class="meal-picker-card"><div class="meal-picker-head"><div><span class="eyebrow" data-i18n="mealPickerEyebrow">MAKE IT YOURS</span><h2 id="mealPickerTitle" data-i18n="chooseMeal">Choose a replacement</h2></div><button class="close" type="button" onclick="closeMealPicker()" aria-label="Close">×</button></div><div id="mealPickerList" class="meal-picker-list"></div></div></div>
+<div class="toast" id="toast"></div>
+<script src="app.js" defer></script>
+</body>
+</html>
