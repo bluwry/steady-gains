@@ -106,7 +106,7 @@ function removeCustomShop(index){
  state.customShop.splice(removed,1);
  const nextShop={};
  Object.entries(state.shop||{}).forEach(([key,value])=>{
-  const match=/^custom-(\\d+)$/.exec(key);
+  const match=/^custom-(\d+)$/.exec(key);
   if(!match){nextShop[key]=value;return}
   const oldIndex=Number(match[1]);
   if(oldIndex<removed)nextShop[key]=value;
