@@ -188,7 +188,48 @@ public final class MainActivity extends Activity {
 
     private void notifyBackupSaved(boolean success) {
         if (webView != null) {
-            webView.evaluateJavascript(
+            webView.evaluateJavascript("window.onNativeBackupSaved && window.onNativeBackupSaved(" + success + ")", null);
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == REQUEST_RESTORE_BACKUP) {
+            if (pendingFileChooser != null) {
+                Uri result = resultCode == RESULT_OK && data != null ? data.getData() : null;
+                pendingFileChooser.onReceiveValue(result == null ? null : new Uri[]{result});
+                pendingFileChooser = null;
+            }
+            return;
+        }
+
+        if (requestCode == REQUEST_SAVE_BACKUP) {
+            boolean success = false;
+            if (resultCode == RESULT_OK && data != null && data.getData() != null && pendingBackupJson != null) {
+                try (OutputStream output = getContentResolver().openOutputStream(data.getData())) {
+                    if (output != null) {
+                        output.write(pendingBackupJson.getBytes(StandardCharsets.UTF_8));
+                        output.flush();
+                        success = true;
+                    }
+                } catch (Exception ex) {
+                    Toast.makeText(this, "Could not write the backup file.", Toast.LENGTH_LONG).show();
+                }
+            }
+            pendingBackupJson = null;
+            notifyBackupSaved(success);
+        }
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public void onBackPressed() {
+        if (webView == null) {
+            super.onBackPressed();
+            return;
+        }
+        webView.evaluateJavascript(
                 "(function(){var p=document.getElementById('mealPicker');if(p&&p.classList.contains('open')){closeMealPicker();return true;}var m=document.getElementById('recipeModal');if(m&&m.classList.contains('open')){closeRecipe();return true;}var active=document.querySelector('.view.active');if(active&&active.id!=='planner'){var tab=document.querySelector('.tab[data-view=planner]');if(tab)tab.click();return true;}return false;})()",
                 value -> {
                     if (!"true".equals(value)) {
