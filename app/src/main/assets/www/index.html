@@ -527,6 +527,41 @@ body{background:radial-gradient(ellipse at 80% 0%,#e8eee5 0,transparent 35%),#f4
  .recipe-card img{height:104px}
  .filter{font-size:8px}
 }
+
+/* Mobile layout correction: override desktop grid declarations at the final cascade layer. */
+@media (max-width:700px){
+  .hero{grid-template-columns:minmax(0,1fr)!important;align-items:start;gap:14px;padding:20px 18px 17px}
+  .hero>div:first-child{min-width:0}
+  .hero h1{max-width:19ch!important;font-size:clamp(29px,7.4vw,36px)!important;line-height:1.07;letter-spacing:-.04em}
+  .hero p{max-width:48ch;font-size:13px;line-height:1.5}
+  .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:none;gap:8px}
+  .hero-stat{min-height:66px;padding:11px 12px}
+  .hero-stat b{font-size:18px}
+  .hero-stat span{font-size:10px;line-height:1.3}
+  .meal{grid-template-columns:82px minmax(0,1fr)!important;grid-template-areas:"photo copy" "actions actions";align-items:start;gap:9px 12px;padding:11px}
+  .meal>img{grid-area:photo;width:82px;height:82px;object-fit:cover}
+  .meal>div:not(.meal-actions){grid-area:copy;min-width:0}
+  .meal .kind{font-size:9px}
+  .meal h4{font-size:14px;line-height:1.3;margin:3px 0 5px}
+  .meal p{font-size:12px;line-height:1.4}
+  .meal .translation{display:none}
+  .meal-actions{grid-area:actions;display:flex;flex-direction:row;align-items:center;justify-content:flex-end;gap:8px;padding:0;min-width:0}
+  .meal-actions .check{margin-right:auto;width:22px;height:22px}
+  .meal-actions .detail,.meal-actions .swap-btn{max-width:none;min-height:38px;padding:8px 11px;font-size:11px;white-space:nowrap;line-height:1.2}
+  .nav{left:10px;right:10px;bottom:calc(7px + env(safe-area-inset-bottom));padding:6px;min-height:0;border-radius:17px}
+  .nav .tab{min-height:52px;padding:5px 2px;font-size:10px;line-height:1.15}
+  .section-head{margin-top:8px}
+}
+@media (max-width:390px){
+  .hero h1{font-size:30px!important;max-width:18ch!important}
+  .meal{grid-template-columns:70px minmax(0,1fr)!important}
+  .meal>img{width:70px;height:74px}
+  .meal h4{font-size:13px}
+  .meal p{font-size:11px}
+  .meal-actions{justify-content:space-between}
+  .meal-actions .detail,.meal-actions .swap-btn{font-size:10px;padding:7px 9px}
+}
+
 </style>
 </head>
 <body data-view="planner">
