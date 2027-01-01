@@ -189,7 +189,7 @@ public final class MainActivity extends Activity {
     private void notifyBackupSaved(boolean success) {
         if (webView != null) {
             webView.evaluateJavascript(
-                "(function(){var p=document.getElementById('mealPicker');if(p&&p.classList.contains('open')){closeMealPicker();return true;}var m=document.getElementById('recipeModal');if(m&&m.classList.contains('open')){closeRecipe();return true;}var active=document.querySelector('.view.active');if(active&&active.id!=='planner'){var tab=document.querySelector('.tab[data-view=\\\"planner\\\"]');if(tab)tab.click();return true;}return false;})()",
+                "(function(){var p=document.getElementById('mealPicker');if(p&&p.classList.contains('open')){closeMealPicker();return true;}var m=document.getElementById('recipeModal');if(m&&m.classList.contains('open')){closeRecipe();return true;}var active=document.querySelector('.view.active');if(active&&active.id!=='planner'){var tab=document.querySelector('.tab[data-view=planner]');if(tab)tab.click();return true;}return false;})()",
                 value -> {
                     if (!"true".equals(value)) {
                         MainActivity.this.finish();
