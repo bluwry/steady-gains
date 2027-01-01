@@ -1,0 +1,42 @@
+import { readFile, access } from 'node:fs/promises';
+import { constants } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import path from 'node:path';
+
+const root = process.cwd();
+const required = [
+  'app/src/main/AndroidManifest.xml',
+  'app/src/main/java/com/steadygains/app/MainActivity.java',
+  'app/src/main/assets/www/index.html',
+  'app/src/main/assets/www/app.js',
+  'app/build.gradle',
+];
+const fail = (message) => { console.error(`FAIL: ${message}`); process.exitCode = 1; };
+
+for (const file of required) {
+  try { await access(path.join(root, file), constants.R_OK); }
+  catch { fail(`Required project file is missing: ${file}`); }
+}
+
+const jsPath = 'app/src/main/assets/www/app.js';
+const jsCheck = spawnSync(process.execPath, ['--check', jsPath], { encoding: 'utf8' });
+if (jsCheck.status !== 0) fail(`JavaScript syntax check failed:\n${jsCheck.stderr || jsCheck.stdout}`);
+
+const html = await readFile('app/src/main/assets/www/index.html', 'utf8');
+const js = await readFile(jsPath, 'utf8');
+const refs = new Set();
+for (const match of js.matchAll(/(?:image|src):'([^']+\.(?:webp|png|svg))'/g)) refs.add(match[1]);
+for (const match of html.matchAll(/(?:src|href)="(assets\/[^\"]+\.(?:webp|png|svg))"/g)) refs.add(match[1]);
+for (const ref of refs) {
+  const file = ref.startsWith('assets/') ? path.join('app/src/main/assets/www', ref) : path.join('app/src/main/assets/www/assets', ref);
+  try { await access(file, constants.R_OK); }
+  catch { fail(`Referenced asset is missing: ${file}`); }
+}
+
+const manifest = await readFile('app/src/main/AndroidManifest.xml', 'utf8');
+if (!manifest.includes('com.steadygains.app.MainActivity')) fail('Launcher activity is not declared in the manifest.');
+if (!html.includes('id="recipeModal"')) fail('Recipe dialog markup is missing.');
+if (!js.includes('function normalizeState(')) fail('Backup/state normalization is missing.');
+
+if (process.exitCode) process.exit(process.exitCode);
+console.log(`Project validation passed: ${required.length} core files, JavaScript syntax, ${refs.size} bundled asset references, Android launcher and recipe dialog.`);
