@@ -37,6 +37,10 @@ const manifest = await readFile('app/src/main/AndroidManifest.xml', 'utf8');
 if (!manifest.includes('com.steadygains.app.MainActivity')) fail('Launcher activity is not declared in the manifest.');
 if (!html.includes('id="recipeModal"')) fail('Recipe dialog markup is missing.');
 if (!js.includes('function normalizeState(')) fail('Backup/state normalization is missing.');
+if (!js.includes("const oldIndex=Number(match[1]);") || !js.includes("nextShop['custom-'+(oldIndex-1)]")) fail('Custom shopping item removal must preserve and reindex remaining checked items.');
+if (!js.includes("setTimeout(()=>{recipeSearchTimer=null;renderRecipes()},90)")) fail('Recipe search debounce is missing.');
+const activity = await readFile('app/src/main/java/com/steadygains/app/MainActivity.java', 'utf8');
+if (!activity.includes('webView.pauseTimers()') || !activity.includes('webView.resumeTimers()')) fail('WebView lifecycle pause/resume handling is missing.');
 
 if (process.exitCode) process.exit(process.exitCode);
 console.log(`Project validation passed: ${required.length} core files, JavaScript syntax, ${refs.size} bundled asset references, Android launcher and recipe dialog.`);
