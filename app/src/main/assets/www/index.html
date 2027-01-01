@@ -46,6 +46,137 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 @media(max-width:620px){.month-summary{gap:7px}.month-stat{padding:11px 9px}.month-stat span{font-size:10px}.month-stat b{font-size:18px}.custom-shop-form{display:grid;grid-template-columns:1fr 1fr}.custom-shop-form input{grid-column:1/-1;width:100%}.custom-shop-form button{width:100%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+
+/* Android-first mobile shell */
+@media(max-width:700px){
+  :root{--body:15px;--radius:18px}
+  html{scroll-padding-top:12px;scroll-padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  body{padding-top:env(safe-area-inset-top);padding-bottom:calc(78px + env(safe-area-inset-bottom));overscroll-behavior-y:contain}
+  .app{padding:10px 12px calc(24px + env(safe-area-inset-bottom));max-width:680px}
+  .topbar{position:relative;gap:8px;margin:0 0 12px;align-items:center}
+  .brand{gap:9px;min-width:0}
+  .brand-mark{width:36px;height:36px;border-radius:12px;font-size:21px;flex:0 0 auto}
+  .brand b{font-size:11px;letter-spacing:.1em}
+  .brand small{font-size:10px}
+  .top-actions{gap:6px;flex-wrap:nowrap}
+  .language-control{width:auto;gap:0}
+  .language-control>span,.top-actions>[data-i18n="print"]{display:none}
+  .language-control select{min-height:40px;max-width:92px;padding:8px;font-size:12px}
+  #largeTextBtn{min-height:40px;padding:8px 10px;font-size:11px;white-space:nowrap}
+  .hero{padding:19px 17px;border-radius:19px;gap:13px;grid-template-columns:1fr;box-shadow:0 8px 24px rgba(25,49,35,.08)}
+  .hero:after{width:190px;height:190px;right:-95px;top:-90px}
+  .eyebrow{font-size:9px}
+  .hero h1{font-size:clamp(25px,7vw,32px);line-height:1.08;margin:8px 0}
+  .hero p{font-size:12px;line-height:1.5;max-width:46ch}
+  .hero-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:none}
+  .hero-stat{padding:8px 6px;border-radius:11px;min-width:0}
+  .hero-stat b{font-size:14px;letter-spacing:-.02em}
+  .hero-stat span{font-size:8px;line-height:1.25;margin-top:4px}
+  .nav{position:fixed;z-index:50;left:0;right:0;bottom:0;width:100%;margin:0;padding:7px 6px calc(7px + env(safe-area-inset-bottom));gap:2px;justify-content:space-around;overflow:visible;background:rgba(255,254,250,.97);border-top:1px solid #dfe5dc;box-shadow:0 -7px 24px rgba(24,45,31,.10);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+  .tab{flex:1 1 0;min-width:0;min-height:53px;padding:5px 2px 4px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:9px;line-height:1.15;white-space:normal}
+  .tab:before{font-size:17px;line-height:1.1;filter:grayscale(1);opacity:.72}
+  .tab[data-view="planner"]:before{content:"▦"}
+  .tab[data-view="recipes"]:before{content:"♨"}
+  .tab[data-view="training"]:before{content:"↗"}
+  .tab[data-view="shopping"]:before{content:"☷"}
+  .tab[data-view="profile"]:before{content:"◉"}
+  .tab.active{background:#e8f0e7;color:var(--forest);font-weight:850}
+  .tab.active:before{filter:none;opacity:1}
+  .section-head{margin:19px 0 11px;gap:8px}
+  .section-head h2{font-size:19px;line-height:1.2}
+  .section-head p{font-size:11px;line-height:1.4}
+  .month-summary{gap:6px;margin-bottom:11px}
+  .month-stat{padding:9px 7px;border-radius:12px}
+  .month-stat span{font-size:9px;line-height:1.2}
+  .month-stat b{font-size:16px;margin-top:5px}
+  .panel{padding:12px;border-radius:16px}
+  .priority-panel{gap:10px;margin-bottom:11px}
+  .priority-copy h3{font-size:14px}
+  .priority-copy p{font-size:11px}
+  .mode-grid{gap:6px}
+  .mode-card{min-height:58px;padding:9px;border-radius:12px}
+  .mode-card b{font-size:11px}
+  .mode-card span{font-size:9px;line-height:1.25}
+  .mode-note{font-size:10px}
+  .week-head h3{font-size:13px}
+  .week-controls button{width:40px;height:40px}
+  .days{display:flex;gap:7px;overflow-x:auto;padding:2px 1px 8px;margin:10px -2px 13px;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .days::-webkit-scrollbar{display:none}
+  .day{flex:0 0 48px;min-height:68px;padding:8px 3px;scroll-snap-align:start;border-radius:12px}
+  .day .dlabel{font-size:8px}
+  .day b{font-size:17px}
+  .day em{font-size:8px}
+  .day-heading{padding-top:13px;gap:8px}
+  .day-heading h3{font-size:16px}
+  .day-heading p{font-size:10px;line-height:1.35}
+  .day-arrows{gap:4px}
+  .day-arrows button{min-height:40px;padding:7px 9px;font-size:10px}
+  .daily-layout{gap:11px;margin-top:12px}
+  .meals{gap:9px}
+  .meal{grid-template-columns:76px minmax(0,1fr) auto;gap:8px;padding:8px;border-radius:15px}
+  .meal img{width:76px;height:82px;border-radius:10px}
+  .meal .kind{font-size:8px}
+  .meal h4{font-size:12px;line-height:1.3;margin:3px 0}
+  .meal p{font-size:10px;line-height:1.35}
+  .meal-actions{gap:5px}
+  .check{width:22px;height:22px;min-width:22px}
+  .detail,.swap-btn{min-height:38px;padding:6px 7px;font-size:9px}
+  .side-stack{gap:9px}
+  .sidebox{padding:12px;border-radius:14px}
+  .sidebox h4{font-size:12px;margin-bottom:7px}
+  .sidebox p,.sidebox li{font-size:10px}
+  .training-check{min-height:42px;font-size:11px}
+  .recipe-tools{gap:7px}
+  .search{min-height:46px;font-size:16px;padding:11px 12px}
+  .filter{min-height:38px;padding:8px 11px;font-size:10px}
+  .recipe-grid{gap:9px}
+  .recipe-card{border-radius:14px}
+  .recipe-card img{height:116px}
+  .recipe-card .body{padding:10px}
+  .recipe-card h3{font-size:12px;line-height:1.3}
+  .recipe-card p{font-size:10px;min-height:0;line-height:1.4}
+  .card-foot{align-items:flex-end;flex-wrap:wrap}
+  .card-foot .card-actions{gap:4px}
+  .favorite-btn,.swap-btn,.remove-item{min-height:38px}
+  .training-grid,.shopping-grid,.profile-grid{gap:9px}
+  .workout-card,.shop-card{padding:14px;border-radius:15px}
+  .workout-card li,.shop-item{font-size:12px;line-height:1.5}
+  .shop-item{min-height:42px;align-items:center}
+  .shop-item input{width:20px;height:20px;flex:0 0 auto}
+  .field input,.custom-shop-form input{min-height:46px;font-size:16px}
+  .custom-shop-form button,.backup-row button,.backup-row .solid{min-height:44px}
+  .fine{font-size:10px}
+  .toast{bottom:calc(72px + env(safe-area-inset-bottom));font-size:12px;max-width:calc(100vw - 28px)}
+  .footer{padding-bottom:10px}
+  .recipe-modal{align-items:flex-end;padding:0}
+  .modal-card{width:100%;max-height:92dvh;max-height:92vh;border-radius:22px 22px 0 0;padding-bottom:env(safe-area-inset-bottom);overscroll-behavior:contain}
+  .modal-card:before{content:"";display:block;width:38px;height:4px;border-radius:8px;background:#d7ddd4;margin:9px auto 0}
+  .modal-image{height:170px}
+  .modal-body{padding:15px 17px 22px}
+  .modal-top h2{font-size:19px}
+  .close{width:42px;height:42px;flex:0 0 auto}
+  .modal-columns{gap:0}
+  .modal-columns li{font-size:12px;line-height:1.5}
+  .portion-box{font-size:12px}
+}
+@media(max-width:380px){
+  .app{padding-left:9px;padding-right:9px}
+  .hero{padding:16px 14px}
+  .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .meal{grid-template-columns:66px minmax(0,1fr) auto;gap:6px}
+  .meal img{width:66px;height:76px}
+  .detail,.swap-btn{font-size:8px;padding:5px}
+  .tab{font-size:8px}
+  .tab:before{font-size:16px}
+}
+@media(orientation:landscape) and (max-height:500px) and (max-width:900px){
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  .hero{grid-template-columns:1.4fr 1fr;padding:14px 18px}
+  .hero h1{font-size:24px}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .nav .tab{min-height:48px}
+}
+
 </style>
 </head>
 <body>

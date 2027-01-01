@@ -1,4 +1,4 @@
-# Steady Gains — Android project (v5.1)
+# Steady Gains — Android project (v5.2)
 
 An offline-first Android app project for the Steady Gains 30-day food and training planner.
 
@@ -58,6 +58,12 @@ The installable package is a native Android APK with an Android activity, launch
 - Use a food thermometer when unsure about meat doneness; poultry instructions specify 74°C and ground beef instructions should specify 71°C.
 - Training guidance is deliberately gradual. Stop movements that cause sharp pain.
 
+
+## Version 5.2 improvements
+
+- Removing a custom shopping item now preserves the checked state of the remaining items instead of clearing the entire custom checklist.
+- Recipe search waits briefly for typing to pause before rebuilding the recipe grid, avoiding unnecessary redraws while entering a query.
+- Recipe thumbnails decode asynchronously, and WebView timers pause while the app is in the background to reduce unnecessary work and battery use.
 
 ## Version 5.1 improvements
 
