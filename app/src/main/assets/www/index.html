@@ -321,86 +321,6 @@ button:active{transform:scale(.98)}
   .recipe-card img{height:205px}
   .meal{grid-template-columns:124px minmax(0,1fr) auto}
 }
-</style>
-</head>
-<body data-view="planner">
-<div class="app">
- <header class="topbar">
-  <div class="brand"><div class="brand-mark" aria-label="Steady Gains logo"><svg viewBox="0 0 48 48" role="img" aria-hidden="true"><path d="M7 31h34M9 25v12M14 27v8M34 27v8M39 25v12" fill="none" stroke="#fff4dc" stroke-width="3.2" stroke-linecap="round"/><path d="M24 30V17" fill="none" stroke="#fff4dc" stroke-width="3.2" stroke-linecap="round"/><path d="M23 20C12 20 10 13 11 8c8 0 13 4 13 12M25 17c0-9 6-13 13-13 1 8-3 13-13 16" fill="#9fbd83" stroke="#fff4dc" stroke-width="1.6" stroke-linejoin="round"/><path d="M24 39c-5-3-9-3-14-2M24 39c5-3 9-3 14-2" fill="none" stroke="#9fbd83" stroke-width="2.2" stroke-linecap="round"/></svg></div><div><b>STEADY GAINS</b><small data-i18n="brandSub">30-day food + training planner</small></div></div>
-  <div class="top-actions">
-   <label class="language-control"><span data-i18n="language">LANGUAGE</span><select class="select" id="language"><option value="en">English</option><option value="fr">Français facile</option></select></label>
-   <button class="ghost" id="largeTextBtn" type="button" data-i18n="largeText">Aa Larger text</button>
-   <button class="ghost" type="button" onclick="printDay()" data-i18n="print">Print</button>
-  </div>
- </header>
- <section class="hero">
-  <div><div class="eyebrow" data-i18n="eyebrow">A smarter month starts here</div><h1 data-i18n="heroTitle">Eat with purpose.<br>Train with patience.<br>Build steady progress.</h1><p data-i18n="heroCopy">A flexible 30-day food and strength plan built around satisfying family meals, useful variety and a gradual return to training. Choose the priority that fits your life.</p></div>
-  <div class="hero-stats"><div class="hero-stat"><b>30 days</b><span data-i18n="stat1">A clear month-long plan</span></div><div class="hero-stat"><b>15+</b><span data-i18n="stat2">Family-friendly recipes</span></div><div class="hero-stat"><b>3 days</b><span data-i18n="stat3">Strength sessions each week</span></div><div class="hero-stat"><b>2 languages</b><span data-i18n="stat4">English and easy French</span></div></div>
- </section>
- <nav class="nav" aria-label="Main sections" role="tablist"><button class="tab active" role="tab" aria-selected="true" data-view="planner" data-i18n="navPlanner">My month</button><button class="tab" role="tab" aria-selected="false" data-view="recipes" data-i18n="navRecipes">Recipes</button><button class="tab" data-view="training" data-i18n="navTraining">Training</button><button class="tab" data-view="shopping" data-i18n="navShopping">Shopping list</button><button class="tab" data-view="profile" data-i18n="navProfile">My progress</button></nav>
- <section class="view active" id="planner">
-  <div class="section-head"><div><h2 data-i18n="monthHeading">Your month, made manageable</h2><p data-i18n="monthSub">Choose a day, then open a meal for the full recipe.</p></div></div>
-  <div class="month-summary" id="monthSummary" aria-label="Month progress">
-   <div class="month-stat"><span data-i18n="monthMealsLabel">Meals checked</span><b id="monthMealsDone">0 / 120</b></div>
-   <div class="month-stat"><span data-i18n="monthTrainingLabel">Sessions completed</span><b id="monthTrainingDone">0 / 13</b></div>
-   <div class="month-stat"><span data-i18n="monthDaysLabel">Full days</span><b id="monthDaysDone">0 / 30</b></div>
-  </div>
-  <div class="panel priority-panel">
-   <div class="priority-copy"><h3 data-i18n="priorityTitle">What matters most this month?</h3><p data-i18n="prioritySub">Change the menu whenever life changes. Your progress stays saved.</p></div>
-   <div><div class="mode-grid" id="modeGrid"></div><p class="mode-note" id="modeNote"></p></div>
-  </div>
-  <div class="panel">
-   <div class="week-head"><h3 id="weekLabel">Week 1 · Days 1–7</h3><div class="week-controls"><button onclick="shiftWeek(-1)" aria-label="Previous week">‹</button><button onclick="shiftWeek(1)" aria-label="Next week">›</button></div></div>
-   <div class="days" id="days"></div>
-   <div class="day-heading"><div><h3 id="dayTitle">Day 1</h3><p id="daySubtitle">A steady start: eat well and keep your training manageable.</p></div><div class="day-arrows"><button onclick="changeDay(-1)" data-i18n="previous">← Previous</button><button onclick="changeDay(1)" data-i18n="next">Next →</button></div></div>
-   <div class="daily-layout"><div class="meals" id="meals"></div><aside class="side-stack">
-    <div class="sidebox"><h4 data-i18n="checkIn">Today's check-in</h4><div style="display:flex;justify-content:space-between;font-size:11px"><span data-i18n="mealsDone">Meals completed</span><b id="mealCount">0 / 4</b></div><div class="progress-track"><span id="mealProgress"></span></div><label class="training-check"><input type="checkbox" id="trainingCheck" class="check"><span data-i18n="trainingDone">Training or recovery completed</span></label><p id="workoutHint"></p></div>
-    <div class="sidebox"><h4 data-i18n="portionGuide">A simple plate guide</h4><ul id="portionList"><li>Include a clear protein source at lunch and dinner.</li><li>Add rice, pasta, potatoes or bread to match your appetite and activity.</li><li>Include vegetables or fruit across the day.</li></ul></div>
-    <div class="callout" data-i18n="familyCallout"><b>One family meal, flexible plates.</b> The recipes make four servings. Everyone can serve themselves; your serving guide is a starting point, not a rule.</div>
-   </aside></div>
-  </div>
-  <p class="fine" data-i18n="safetyNote">This is a general planning tool, not a medical prescription. Food quantities are flexible starting points. Your weight is not assumed, and no fixed calorie target is set.</p>
- </section>
- <section class="view" id="recipes">
-  <div class="section-head"><div><h2 data-i18n="recipeHeading">Good food, clearly explained</h2><p data-i18n="recipeSub">Family portions, practical steps and a separate serving guide for you.</p></div></div>
-  <div class="recipe-tools"><input id="recipeSearch" class="search" type="search" placeholder="Search a dish or ingredient…" data-placeholder="searchPlaceholder"><button class="filter active" data-filter="all" data-i18n="allRecipes">All</button><button class="filter" data-filter="chicken" data-i18n="filterChicken">Chicken</button><button class="filter" data-filter="beef" data-i18n="filterBeef">Beef & lamb</button><button class="filter" data-filter="eggs" data-i18n="filterEggs">Eggs</button><button class="filter" data-filter="plants" data-i18n="filterPlants">Beans & lentils</button><button class="filter" data-filter="favorites" data-i18n="favorites">★ Favorites</button><span id="recipeCount" class="fine" style="margin:0"></span></div>
-  <div class="recipe-grid" id="recipeGrid"></div>
- </section>
- <section class="view" id="training">
-  <div class="section-head"><div><h2 data-i18n="trainingHeading">Return to strength, one session at a time</h2><p data-i18n="trainingSub">Three full-body sessions each week. Start easier than you think you need to.</p></div></div>
-  <div class="training-grid" id="workouts"></div>
-  <div class="note-panel" data-i18n="trainingNote"><b>Your first-month rule:</b> For the first two weeks, do two comfortable working sets and finish with around 2–3 good reps still possible. In weeks three and four, add a third set only if recovery feels good. Warm up, use controlled form and stop any movement that causes sharp pain.</div>
- </section>
- <section class="view" id="shopping">
-  <div class="section-head"><div><h2 data-i18n="shoppingHeading">A useful shopping list</h2><p data-i18n="shoppingSub">A flexible weekly stock-up. Tick off what is already in your kitchen.</p></div><button class="ghost" onclick="clearShop()" data-i18n="resetList">Reset ticks</button></div>
-  <form class="custom-shop-form" id="customShopForm">
-   <label class="sr-only" for="customShopInput" data-i18n="customItemLabel">Add an item</label>
-   <input id="customShopInput" type="text" maxlength="80" autocomplete="off" placeholder="Add something to the list…" data-placeholder="customItemPlaceholder">
-   <button class="solid" type="submit" data-i18n="addItem">Add item</button>
-   <button class="ghost" type="button" id="copyShoppingBtn" data-i18n="copyList">Copy list</button>
-  </form>
-  <div class="panel shopping-progress"><div class="shopping-progress-top"><strong data-i18n="shoppingProgress">Shopping progress</strong><span id="shoppingCount">0 / 0</span></div><div class="progress-track"><span id="shoppingProgressBar"></span></div></div>
-  <div class="shopping-grid" id="shoppingGrid"></div>
-  <p class="fine" data-i18n="shoppingNote">Choose seasonal produce, local cuts and store brands where they make sense. You do not need to buy everything at once.</p>
- </section>
- <section class="view" id="profile">
-  <div class="section-head"><div><h2 data-i18n="progressHeading">Your details, your pace</h2><p data-i18n="progressSub">Keep a simple record. Do not guess your weight or chase daily changes.</p></div></div>
-  <div class="panel progress-overview"><div class="progress-overview-head"><div><h3 data-i18n="weeklyProgress">Your consistency, week by week</h3><p data-i18n="weeklyProgressSub">A quick look at meals and training you have checked off.</p></div></div><div id="progressWeeks" class="progress-weeks"></div></div>
-  <div class="profile-grid">
-   <div class="panel"><h3 data-i18n="baseline">Your starting point</h3><div class="field-grid"><label class="field"><span data-i18n="height">Height (cm)</span><input id="height" type="number" min="100" max="230" step="0.5" value="179"></label><label class="field"><span data-i18n="age">Age (optional)</span><input id="age" type="number" min="13" max="100" placeholder="—"></label><label class="field"><span data-i18n="weight1">Morning 1 (kg)</span><input id="w1" type="number" min="25" max="300" step="0.1" placeholder="—"></label><label class="field"><span data-i18n="weight2">Morning 2 (kg)</span><input id="w2" type="number" min="25" max="300" step="0.1" placeholder="—"></label><label class="field"><span data-i18n="weight3">Morning 3 (kg)</span><input id="w3" type="number" min="25" max="300" step="0.1" placeholder="—"></label></div><div class="result-box" id="proteinResult" aria-live="polite">Enter three morning readings to see an average. An adult protein estimate is shown only when age is confirmed as 18 or older.</div><p class="fine" data-i18n="weighTip">Weigh on the same scale, after using the bathroom and before eating or drinking. Compare averages over time, not single readings.</p></div>
-   <div class="panel"><h3 data-i18n="saveProgress">Keep your progress safe</h3><p class="fine" data-i18n="saveCopy">Your checkmarks and profile are saved in this browser on this device. Download a backup before changing devices or clearing browser data.</p><div class="backup-row"><button class="solid" onclick="exportBackup()" data-i18n="downloadBackup">Download backup</button><button class="ghost" onclick="document.getElementById('restoreFile').click()" data-i18n="restoreBackup">Restore backup</button><input id="restoreFile" type="file" accept="application/json,.json" hidden></div><p class="fine" data-i18n="noWeight">No weight or calorie target is assumed. If you are under 18, have a medical condition, or are losing weight without trying, seek guidance from a qualified clinician.</p></div>
-  </div>
- </section>
- <footer class="footer"><span data-i18n="footerLeft">Made for everyday use, not perfection.</span><span>STEADY GAINS · ANDROID</span></footer>
-</div>
-<div class="recipe-modal" id="recipeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><img class="modal-image" id="modalImage" src="" alt=""><div class="modal-body"><div class="modal-top"><div><h2 id="modalTitle"></h2><div class="modal-meta" id="modalMeta"></div></div><button class="close" onclick="closeRecipe()" aria-label="Close">×</button></div><div class="language-names" id="modalNames"></div><div class="modal-columns"><section><h3 id="ingredientsTitle">Ingredients · 4 servings</h3><ul id="modalIngredients"></ul></section><section><h3 id="methodTitle">How to make it</h3><ol id="modalMethod"></ol></section></div><div class="portion-box" id="modalPortion"></div><div class="modal-actions"><button class="solid" id="addIngredientsBtn" type="button" onclick="addRecipeIngredients(currentRecipeId)" data-i18n="addIngredients">＋ Add ingredients to shopping list</button></div></div></div></div>
-<div class="meal-picker" id="mealPicker" role="dialog" aria-modal="true" aria-labelledby="mealPickerTitle"><div class="meal-picker-card"><div class="meal-picker-head"><div><span class="eyebrow" data-i18n="mealPickerEyebrow">MAKE IT YOURS</span><h2 id="mealPickerTitle" data-i18n="chooseMeal">Choose a replacement</h2></div><button class="close" type="button" onclick="closeMealPicker()" aria-label="Close">×</button></div><div id="mealPickerList" class="meal-picker-list"></div></div></div>
-<div class="toast" id="toast"></div>
-<script src="app.js" defer></script>
-</body>
-</html>
-
-
 /* STEADY GAINS — full interface redesign */
 :root{
  --forest:#163b2b;--forest2:#24543c;--sage:#e4eee2;--cream:#f4f5ef;
@@ -607,3 +527,81 @@ body{background:radial-gradient(ellipse at 80% 0%,#e8eee5 0,transparent 35%),#f4
  .recipe-card img{height:104px}
  .filter{font-size:8px}
 }
+</style>
+</head>
+<body data-view="planner">
+<div class="app">
+ <header class="topbar">
+  <div class="brand"><div class="brand-mark" aria-label="Steady Gains logo"><svg viewBox="0 0 48 48" role="img" aria-hidden="true"><path d="M7 31h34M9 25v12M14 27v8M34 27v8M39 25v12" fill="none" stroke="#fff4dc" stroke-width="3.2" stroke-linecap="round"/><path d="M24 30V17" fill="none" stroke="#fff4dc" stroke-width="3.2" stroke-linecap="round"/><path d="M23 20C12 20 10 13 11 8c8 0 13 4 13 12M25 17c0-9 6-13 13-13 1 8-3 13-13 16" fill="#9fbd83" stroke="#fff4dc" stroke-width="1.6" stroke-linejoin="round"/><path d="M24 39c-5-3-9-3-14-2M24 39c5-3 9-3 14-2" fill="none" stroke="#9fbd83" stroke-width="2.2" stroke-linecap="round"/></svg></div><div><b>STEADY GAINS</b><small data-i18n="brandSub">30-day food + training planner</small></div></div>
+  <div class="top-actions">
+   <label class="language-control"><span data-i18n="language">LANGUAGE</span><select class="select" id="language"><option value="en">English</option><option value="fr">Français facile</option></select></label>
+   <button class="ghost" id="largeTextBtn" type="button" data-i18n="largeText">Aa Larger text</button>
+   <button class="ghost" type="button" onclick="printDay()" data-i18n="print">Print</button>
+  </div>
+ </header>
+ <section class="hero">
+  <div><div class="eyebrow" data-i18n="eyebrow">A smarter month starts here</div><h1 data-i18n="heroTitle">Eat with purpose.<br>Train with patience.<br>Build steady progress.</h1><p data-i18n="heroCopy">A flexible 30-day food and strength plan built around satisfying family meals, useful variety and a gradual return to training. Choose the priority that fits your life.</p></div>
+  <div class="hero-stats"><div class="hero-stat"><b>30 days</b><span data-i18n="stat1">A clear month-long plan</span></div><div class="hero-stat"><b>15+</b><span data-i18n="stat2">Family-friendly recipes</span></div><div class="hero-stat"><b>3 days</b><span data-i18n="stat3">Strength sessions each week</span></div><div class="hero-stat"><b>2 languages</b><span data-i18n="stat4">English and easy French</span></div></div>
+ </section>
+ <nav class="nav" aria-label="Main sections" role="tablist"><button class="tab active" role="tab" aria-selected="true" data-view="planner" data-i18n="navPlanner">My month</button><button class="tab" role="tab" aria-selected="false" data-view="recipes" data-i18n="navRecipes">Recipes</button><button class="tab" data-view="training" data-i18n="navTraining">Training</button><button class="tab" data-view="shopping" data-i18n="navShopping">Shopping list</button><button class="tab" data-view="profile" data-i18n="navProfile">My progress</button></nav>
+ <section class="view active" id="planner">
+  <div class="section-head"><div><h2 data-i18n="monthHeading">Your month, made manageable</h2><p data-i18n="monthSub">Choose a day, then open a meal for the full recipe.</p></div></div>
+  <div class="month-summary" id="monthSummary" aria-label="Month progress">
+   <div class="month-stat"><span data-i18n="monthMealsLabel">Meals checked</span><b id="monthMealsDone">0 / 120</b></div>
+   <div class="month-stat"><span data-i18n="monthTrainingLabel">Sessions completed</span><b id="monthTrainingDone">0 / 13</b></div>
+   <div class="month-stat"><span data-i18n="monthDaysLabel">Full days</span><b id="monthDaysDone">0 / 30</b></div>
+  </div>
+  <div class="panel priority-panel">
+   <div class="priority-copy"><h3 data-i18n="priorityTitle">What matters most this month?</h3><p data-i18n="prioritySub">Change the menu whenever life changes. Your progress stays saved.</p></div>
+   <div><div class="mode-grid" id="modeGrid"></div><p class="mode-note" id="modeNote"></p></div>
+  </div>
+  <div class="panel">
+   <div class="week-head"><h3 id="weekLabel">Week 1 · Days 1–7</h3><div class="week-controls"><button onclick="shiftWeek(-1)" aria-label="Previous week">‹</button><button onclick="shiftWeek(1)" aria-label="Next week">›</button></div></div>
+   <div class="days" id="days"></div>
+   <div class="day-heading"><div><h3 id="dayTitle">Day 1</h3><p id="daySubtitle">A steady start: eat well and keep your training manageable.</p></div><div class="day-arrows"><button onclick="changeDay(-1)" data-i18n="previous">← Previous</button><button onclick="changeDay(1)" data-i18n="next">Next →</button></div></div>
+   <div class="daily-layout"><div class="meals" id="meals"></div><aside class="side-stack">
+    <div class="sidebox"><h4 data-i18n="checkIn">Today's check-in</h4><div style="display:flex;justify-content:space-between;font-size:11px"><span data-i18n="mealsDone">Meals completed</span><b id="mealCount">0 / 4</b></div><div class="progress-track"><span id="mealProgress"></span></div><label class="training-check"><input type="checkbox" id="trainingCheck" class="check"><span data-i18n="trainingDone">Training or recovery completed</span></label><p id="workoutHint"></p></div>
+    <div class="sidebox"><h4 data-i18n="portionGuide">A simple plate guide</h4><ul id="portionList"><li>Include a clear protein source at lunch and dinner.</li><li>Add rice, pasta, potatoes or bread to match your appetite and activity.</li><li>Include vegetables or fruit across the day.</li></ul></div>
+    <div class="callout" data-i18n="familyCallout"><b>One family meal, flexible plates.</b> The recipes make four servings. Everyone can serve themselves; your serving guide is a starting point, not a rule.</div>
+   </aside></div>
+  </div>
+  <p class="fine" data-i18n="safetyNote">This is a general planning tool, not a medical prescription. Food quantities are flexible starting points. Your weight is not assumed, and no fixed calorie target is set.</p>
+ </section>
+ <section class="view" id="recipes">
+  <div class="section-head"><div><h2 data-i18n="recipeHeading">Good food, clearly explained</h2><p data-i18n="recipeSub">Family portions, practical steps and a separate serving guide for you.</p></div></div>
+  <div class="recipe-tools"><input id="recipeSearch" class="search" type="search" placeholder="Search a dish or ingredient…" data-placeholder="searchPlaceholder"><button class="filter active" data-filter="all" data-i18n="allRecipes">All</button><button class="filter" data-filter="chicken" data-i18n="filterChicken">Chicken</button><button class="filter" data-filter="beef" data-i18n="filterBeef">Beef & lamb</button><button class="filter" data-filter="eggs" data-i18n="filterEggs">Eggs</button><button class="filter" data-filter="plants" data-i18n="filterPlants">Beans & lentils</button><button class="filter" data-filter="favorites" data-i18n="favorites">★ Favorites</button><span id="recipeCount" class="fine" style="margin:0"></span></div>
+  <div class="recipe-grid" id="recipeGrid"></div>
+ </section>
+ <section class="view" id="training">
+  <div class="section-head"><div><h2 data-i18n="trainingHeading">Return to strength, one session at a time</h2><p data-i18n="trainingSub">Three full-body sessions each week. Start easier than you think you need to.</p></div></div>
+  <div class="training-grid" id="workouts"></div>
+  <div class="note-panel" data-i18n="trainingNote"><b>Your first-month rule:</b> For the first two weeks, do two comfortable working sets and finish with around 2–3 good reps still possible. In weeks three and four, add a third set only if recovery feels good. Warm up, use controlled form and stop any movement that causes sharp pain.</div>
+ </section>
+ <section class="view" id="shopping">
+  <div class="section-head"><div><h2 data-i18n="shoppingHeading">A useful shopping list</h2><p data-i18n="shoppingSub">A flexible weekly stock-up. Tick off what is already in your kitchen.</p></div><button class="ghost" onclick="clearShop()" data-i18n="resetList">Reset ticks</button></div>
+  <form class="custom-shop-form" id="customShopForm">
+   <label class="sr-only" for="customShopInput" data-i18n="customItemLabel">Add an item</label>
+   <input id="customShopInput" type="text" maxlength="80" autocomplete="off" placeholder="Add something to the list…" data-placeholder="customItemPlaceholder">
+   <button class="solid" type="submit" data-i18n="addItem">Add item</button>
+   <button class="ghost" type="button" id="copyShoppingBtn" data-i18n="copyList">Copy list</button>
+  </form>
+  <div class="panel shopping-progress"><div class="shopping-progress-top"><strong data-i18n="shoppingProgress">Shopping progress</strong><span id="shoppingCount">0 / 0</span></div><div class="progress-track"><span id="shoppingProgressBar"></span></div></div>
+  <div class="shopping-grid" id="shoppingGrid"></div>
+  <p class="fine" data-i18n="shoppingNote">Choose seasonal produce, local cuts and store brands where they make sense. You do not need to buy everything at once.</p>
+ </section>
+ <section class="view" id="profile">
+  <div class="section-head"><div><h2 data-i18n="progressHeading">Your details, your pace</h2><p data-i18n="progressSub">Keep a simple record. Do not guess your weight or chase daily changes.</p></div></div>
+  <div class="panel progress-overview"><div class="progress-overview-head"><div><h3 data-i18n="weeklyProgress">Your consistency, week by week</h3><p data-i18n="weeklyProgressSub">A quick look at meals and training you have checked off.</p></div></div><div id="progressWeeks" class="progress-weeks"></div></div>
+  <div class="profile-grid">
+   <div class="panel"><h3 data-i18n="baseline">Your starting point</h3><div class="field-grid"><label class="field"><span data-i18n="height">Height (cm)</span><input id="height" type="number" min="100" max="230" step="0.5" value="179"></label><label class="field"><span data-i18n="age">Age (optional)</span><input id="age" type="number" min="13" max="100" placeholder="—"></label><label class="field"><span data-i18n="weight1">Morning 1 (kg)</span><input id="w1" type="number" min="25" max="300" step="0.1" placeholder="—"></label><label class="field"><span data-i18n="weight2">Morning 2 (kg)</span><input id="w2" type="number" min="25" max="300" step="0.1" placeholder="—"></label><label class="field"><span data-i18n="weight3">Morning 3 (kg)</span><input id="w3" type="number" min="25" max="300" step="0.1" placeholder="—"></label></div><div class="result-box" id="proteinResult" aria-live="polite">Enter three morning readings to see an average. An adult protein estimate is shown only when age is confirmed as 18 or older.</div><p class="fine" data-i18n="weighTip">Weigh on the same scale, after using the bathroom and before eating or drinking. Compare averages over time, not single readings.</p></div>
+   <div class="panel"><h3 data-i18n="saveProgress">Keep your progress safe</h3><p class="fine" data-i18n="saveCopy">Your checkmarks and profile are saved in this browser on this device. Download a backup before changing devices or clearing browser data.</p><div class="backup-row"><button class="solid" onclick="exportBackup()" data-i18n="downloadBackup">Download backup</button><button class="ghost" onclick="document.getElementById('restoreFile').click()" data-i18n="restoreBackup">Restore backup</button><input id="restoreFile" type="file" accept="application/json,.json" hidden></div><p class="fine" data-i18n="noWeight">No weight or calorie target is assumed. If you are under 18, have a medical condition, or are losing weight without trying, seek guidance from a qualified clinician.</p></div>
+  </div>
+ </section>
+ <footer class="footer"><span data-i18n="footerLeft">Made for everyday use, not perfection.</span><span>STEADY GAINS · ANDROID</span></footer>
+</div>
+<div class="recipe-modal" id="recipeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><img class="modal-image" id="modalImage" src="" alt=""><div class="modal-body"><div class="modal-top"><div><h2 id="modalTitle"></h2><div class="modal-meta" id="modalMeta"></div></div><button class="close" onclick="closeRecipe()" aria-label="Close">×</button></div><div class="language-names" id="modalNames"></div><div class="modal-columns"><section><h3 id="ingredientsTitle">Ingredients · 4 servings</h3><ul id="modalIngredients"></ul></section><section><h3 id="methodTitle">How to make it</h3><ol id="modalMethod"></ol></section></div><div class="portion-box" id="modalPortion"></div><div class="modal-actions"><button class="solid" id="addIngredientsBtn" type="button" onclick="addRecipeIngredients(currentRecipeId)" data-i18n="addIngredients">＋ Add ingredients to shopping list</button></div></div></div></div>
+<div class="meal-picker" id="mealPicker" role="dialog" aria-modal="true" aria-labelledby="mealPickerTitle"><div class="meal-picker-card"><div class="meal-picker-head"><div><span class="eyebrow" data-i18n="mealPickerEyebrow">MAKE IT YOURS</span><h2 id="mealPickerTitle" data-i18n="chooseMeal">Choose a replacement</h2></div><button class="close" type="button" onclick="closeMealPicker()" aria-label="Close">×</button></div><div id="mealPickerList" class="meal-picker-list"></div></div></div>
+<div class="toast" id="toast"></div>
+<script src="app.js" defer></script>
+</body>
+</html>
