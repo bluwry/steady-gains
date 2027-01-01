@@ -36,7 +36,13 @@ for (const ref of refs) {
 const manifest = await readFile('app/src/main/AndroidManifest.xml', 'utf8');
 if (!manifest.includes('com.steadygains.app.MainActivity')) fail('Launcher activity is not declared in the manifest.');
 if (!html.includes('id="recipeModal"')) fail('Recipe dialog markup is missing.');
+if (!html.includes('<script src="app.js" defer></script>')) fail('The Android app must load the maintained external app.js bundle.');
+if (html.includes('function renderAll()')) fail('A stale inline app script appears in index.html.');
+for (const id of ['mealPicker','shoppingProgressBar','progressWeeks','shoppingCount']) if (!html.includes(`id="${id}"`)) fail(`Required UI element is missing: ${id}`);
 if (!js.includes('function normalizeState(')) fail('Backup/state normalization is missing.');
+if (!js.includes('function toggleWorkoutExercise(') || !js.includes('workoutChecks')) fail('Exercise-level workout progress is missing.');
+if (!js.includes('function chooseMeal(') || !js.includes('function closeMealPicker(')) fail('Accessible meal replacement picker is missing.');
+if (!js.includes('function renderProgressOverview(') || !js.includes('function renderShoppingProgress(')) fail('Progress dashboards are missing.');
 if (!js.includes("const oldIndex=Number(match[1]);") || !js.includes("nextShop['custom-'+(oldIndex-1)]")) fail('Custom shopping item removal must preserve and reindex remaining checked items.');
 if (!js.includes("setTimeout(()=>{recipeSearchTimer=null;renderRecipes()},90)")) fail('Recipe search debounce is missing.');
 const activity = await readFile('app/src/main/java/com/steadygains/app/MainActivity.java', 'utf8');
